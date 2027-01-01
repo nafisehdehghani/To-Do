@@ -10,11 +10,12 @@ import todo.model.NewPassword;
 import todo.model.PasswordHash;
 
 /** Salted PBKDF2 hashing. Stored format: salt:hash (both Base64). */
-public final class PasswordHasher {
+public final class PasswordHasher implements PasswordHashing {
     private static final int ITERATIONS = 210_000;
     private static final int KEY_BITS = 256;
     private final SecureRandom random = new SecureRandom();
 
+    @Override
     public PasswordHash hash(NewPassword newPassword) {
         String password = newPassword.value();
         byte[] salt = new byte[16];
@@ -24,6 +25,7 @@ public final class PasswordHasher {
                 encoder.encodeToString(salt) + ":" + encoder.encodeToString(derive(password, salt)));
     }
 
+    @Override
     public boolean matches(String password, PasswordHash stored) {
         String[] parts = stored.value().split(":");
         byte[] salt = Base64.getDecoder().decode(parts[0]);
