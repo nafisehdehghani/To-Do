@@ -1,0 +1,24 @@
+digraph model {
+graph [rankdir=TB, nodesep=0.6, ranksep=0.9, dpi=130, fontname="DejaVu Sans"];
+node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=11];
+User [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#eef2f7">«entity»<BR/><B>User</B></TD></TR><TR><TD><TABLE BORDER="0"><TR><TD ALIGN="LEFT">- id: long</TD></TR><TR><TD ALIGN="LEFT">- username: Username</TD></TR><TR><TD ALIGN="LEFT">- passwordHash: PasswordHash</TD></TR></TABLE></TD></TR><TR><TD><TABLE BORDER="0"><TR><TD> </TD></TR></TABLE></TD></TR></TABLE>>];
+TodoList [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#eef2f7">«entity»<BR/><B>TodoList</B></TD></TR><TR><TD><TABLE BORDER="0"><TR><TD ALIGN="LEFT">- id: long</TD></TR><TR><TD ALIGN="LEFT">- ownerId: long</TD></TR><TR><TD ALIGN="LEFT">- name: ListName</TD></TR></TABLE></TD></TR><TR><TD><TABLE BORDER="0"><TR><TD ALIGN="LEFT">+ isOwnedBy(userId: long): boolean</TD></TR></TABLE></TD></TR></TABLE>>];
+Task [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#eef2f7">«entity»<BR/><B>Task</B></TD></TR><TR><TD><TABLE BORDER="0"><TR><TD ALIGN="LEFT">- id: long</TD></TR><TR><TD ALIGN="LEFT">- listId: long</TD></TR><TR><TD ALIGN="LEFT">- title: TaskTitle</TD></TR><TR><TD ALIGN="LEFT">- priority: Priority</TD></TR><TR><TD ALIGN="LEFT">- dueDate: DueDate [0..1]</TD></TR><TR><TD ALIGN="LEFT">- done: boolean</TD></TR></TABLE></TD></TR><TR><TD><TABLE BORDER="0"><TR><TD ALIGN="LEFT">+ edit(title: TaskTitle, priority: Priority, dueDate: DueDate): Task</TD></TR><TR><TD ALIGN="LEFT">+ withStatus(done: boolean): Task</TD></TR><TR><TD ALIGN="LEFT">+ isOverdue(today: LocalDate): boolean</TD></TR></TABLE></TD></TR></TABLE>>];
+Username [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#fff8e1">«value object»<BR/><B>Username</B></TD></TR><TR><TD><TABLE BORDER="0"><TR><TD ALIGN="LEFT">- value: String</TD></TR></TABLE></TD></TR><TR><TD><TABLE BORDER="0"><TR><TD> </TD></TR></TABLE></TD></TR></TABLE>>];
+NewPassword [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#fff8e1">«value object»<BR/><B>NewPassword</B></TD></TR><TR><TD><TABLE BORDER="0"><TR><TD ALIGN="LEFT">- value: String</TD></TR></TABLE></TD></TR><TR><TD><TABLE BORDER="0"><TR><TD> </TD></TR></TABLE></TD></TR></TABLE>>];
+PasswordHash [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#fff8e1">«value object»<BR/><B>PasswordHash</B></TD></TR><TR><TD><TABLE BORDER="0"><TR><TD ALIGN="LEFT">- value: String</TD></TR></TABLE></TD></TR><TR><TD><TABLE BORDER="0"><TR><TD> </TD></TR></TABLE></TD></TR></TABLE>>];
+ListName [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#fff8e1">«value object»<BR/><B>ListName</B></TD></TR><TR><TD><TABLE BORDER="0"><TR><TD ALIGN="LEFT">- value: String</TD></TR></TABLE></TD></TR><TR><TD><TABLE BORDER="0"><TR><TD> </TD></TR></TABLE></TD></TR></TABLE>>];
+TaskTitle [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#fff8e1">«value object»<BR/><B>TaskTitle</B></TD></TR><TR><TD><TABLE BORDER="0"><TR><TD ALIGN="LEFT">- value: String</TD></TR></TABLE></TD></TR><TR><TD><TABLE BORDER="0"><TR><TD> </TD></TR></TABLE></TD></TR></TABLE>>];
+DueDate [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#fff8e1">«value object»<BR/><B>DueDate</B></TD></TR><TR><TD><TABLE BORDER="0"><TR><TD ALIGN="LEFT">- date: LocalDate</TD></TR></TABLE></TD></TR><TR><TD><TABLE BORDER="0"><TR><TD ALIGN="LEFT">+ fromTodayOn(date: LocalDate, today: LocalDate): DueDate {static}</TD></TR><TR><TD ALIGN="LEFT">+ isBefore(day: LocalDate): boolean</TD></TR></TABLE></TD></TR></TABLE>>];
+Priority [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#fff8e1">«enumeration»<BR/><B>Priority</B></TD></TR><TR><TD><TABLE BORDER="0"><TR><TD ALIGN="LEFT">LOW</TD></TR><TR><TD ALIGN="LEFT">MEDIUM</TD></TR><TR><TD ALIGN="LEFT">HIGH</TD></TR></TABLE></TD></TR><TR><TD><TABLE BORDER="0"><TR><TD> </TD></TR></TABLE></TD></TR></TABLE>>];
+User -> TodoList [label="owns", taillabel="1", headlabel="0..*", arrowhead=none];
+TodoList -> Task [label="contains", taillabel="1", headlabel="0..*", arrowhead=none];
+User -> Username [dir=back, arrowtail=diamond, headlabel="1"];
+User -> PasswordHash [dir=back, arrowtail=diamond, headlabel="1"];
+TodoList -> ListName [dir=back, arrowtail=diamond, headlabel="1"];
+Task -> TaskTitle [dir=back, arrowtail=diamond, headlabel="1"];
+Task -> DueDate [dir=back, arrowtail=diamond, headlabel="0..1"];
+Task -> Priority [dir=back, arrowtail=diamond, headlabel="1"];
+NewPassword -> PasswordHash [style=dashed, label="hashed into"];
+}
