@@ -12,9 +12,9 @@ import todo.repository.TodoListRepository;
 public final class TodoListService {
     private final TodoListRepository lists;
     private final TaskRepository tasks;
-    private final Session session;
+    private final UserSession session;
 
-    public TodoListService(TodoListRepository lists, TaskRepository tasks, Session session) {
+    public TodoListService(TodoListRepository lists, TaskRepository tasks, UserSession session) {
         this.lists = lists;
         this.tasks = tasks;
         this.session = session;

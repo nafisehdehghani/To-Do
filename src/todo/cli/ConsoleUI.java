@@ -12,9 +12,9 @@ import todo.service.AccountService;
 import todo.service.DueDateChange;
 import todo.service.ListSummary;
 import todo.service.OverdueTask;
-import todo.service.Session;
 import todo.service.TaskService;
 import todo.service.TodoListService;
+import todo.service.UserSession;
 
 /** Reads commands and prints results; all rules live in the services. */
 public final class ConsoleUI {
@@ -23,11 +23,11 @@ public final class ConsoleUI {
     private final AccountService accounts;
     private final TodoListService lists;
     private final TaskService tasks;
-    private final Session session;
+    private final UserSession session;
     private boolean running = true;
 
     public ConsoleUI(Scanner in, PrintStream out, AccountService accounts,
-                     TodoListService lists, TaskService tasks, Session session) {
+                     TodoListService lists, TaskService tasks, UserSession session) {
         this.in = in;
         this.out = out;
         this.accounts = accounts;
@@ -225,7 +225,7 @@ public final class ConsoleUI {
 
     private long askId(String prompt) {
         try {
-            return Long.parseLong(ask(prompt).strip());
+            return Long.parseLong(latinDigits(ask(prompt).strip()));
         } catch (NumberFormatException e) {
             throw new DomainException("مورد یافت نشد.");
         }

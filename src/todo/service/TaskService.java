@@ -18,11 +18,11 @@ import todo.repository.TodoListRepository;
 public final class TaskService {
     private final TodoListRepository lists;
     private final TaskRepository tasks;
-    private final Session session;
+    private final UserSession session;
     private final Clock clock;
 
     public TaskService(TodoListRepository lists, TaskRepository tasks,
-                       Session session, Clock clock) {
+                       UserSession session, Clock clock) {
         this.lists = lists;
         this.tasks = tasks;
         this.session = session;

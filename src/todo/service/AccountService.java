@@ -9,10 +9,10 @@ import todo.repository.UserRepository;
 /** Stories 1-3: register, log in, log out. */
 public final class AccountService {
     private final UserRepository users;
-    private final PasswordHasher hasher;
-    private final Session session;
+    private final PasswordHashing hasher;
+    private final UserSession session;
 
-    public AccountService(UserRepository users, PasswordHasher hasher, Session session) {
+    public AccountService(UserRepository users, PasswordHashing hasher, UserSession session) {
         this.users = users;
         this.hasher = hasher;
         this.session = session;
